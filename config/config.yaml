@@ -3,6 +3,8 @@ imports:
 
 
 opendxp:
+    serialization:
+        strict: true
 
 # IMPORTANT Notice!
 # Following there are only some examples listed, for a full list of possible options, please run the following command:
@@ -12,14 +14,6 @@ opendxp:
 # or even more specific:
 # ./bin/console debug:config opendxp assets.image
 
-
-#### TRANSLATIONS
-#    translations:
-#        case_insensitive: true
-
-#### FEATURE FLAGS
-#    flags:
-#        zend_date: true
 
 #### CLASS OVERRIDES EXAMPLES
 #    models:
@@ -60,9 +54,6 @@ opendxp:
 #        image:
 #            low_quality_image_preview:
 #                enabled: false
-#                generator: imagick
-#            thumbnails:
-#                webp_auto_support: false
 
 
 #### SYSTEM SETTINGS
@@ -70,7 +61,6 @@ opendxp:
 #    general:
 #        timezone: Europe/Berlin
 #        path_variable: ''
-#        instance_identifier: ''
 #    full_page_cache:
 #        enabled: false
 #        lifetime: null
@@ -99,6 +89,7 @@ opendxp:
 #        archive_alternative_database: ''
 
 #### SYMFONY OVERRIDES
+
 framework:
 #    WHEN RUNNING OPENDXP AND OTHER APPLICATIONS ON SAME DOMAIN, SET SESSION COOKIE NAME TO PROVIDE COLLISION
 #    session:

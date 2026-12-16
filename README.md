@@ -52,9 +52,9 @@ Open the frontend at <https://my-project.ddev.site> and the admin at <https://my
 ### Installation notes
 
 - `opendxp-install` asks for the admin user and password. Choose them freely. The installation can take up to 20 minutes.
-  - If you install the SimpleBackendSearchBundle, add `opendxp_search_backend_message` to the workers. 
-    - With Docker, add it to the `command` in `.docker/supervisord.conf`, like `opendxp_maintenance`. 
-    - With DDEV, add it to the `messenger-consume` daemon in `.ddev/config.yaml`.
+  - If you do not install the SimpleBackendSearchBundle, remove `opendxp_search_backend_message` from the workers.
+    - With Docker, remove it from the `command` in `.docker/supervisord.conf`.
+    - With DDEV, remove it from the `messenger-consume` daemon in `.ddev/config.yaml`.
 - `.docker/nginx.conf` and `.ddev/nginx_full/nginx-site.conf` hold the same rules, see
   [Nginx Configuration](https://docs.opendxp.io/docs/core-framework/Installation_and_Upgrade/System_Setup_and_Hosting/Nginx_Configuration).
 
