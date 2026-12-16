@@ -16,14 +16,14 @@
     "prefer-stable": true,
     "minimum-stability": "dev",
     "require": {
-        "open-dxp/opendxp": "^1.5",
+        "open-dxp/opendxp": "^1.5.9",
         "symfony/dotenv": "^7.4",
         "symfony/runtime": "^7.4"
     },
     "require-dev": {
         "friendsofphp/php-cs-fixer": "^3.95",
         "open-dxp/mate-extension": "^1.0",
-        "open-dxp/test-foundation": "^1.2.2",
+        "open-dxp/test-foundation": "^1.2.13",
         "phpstan/phpstan": "^2.1",
         "phpstan/phpstan-strict-rules": "^2.0",
         "phpstan/phpstan-symfony": "^2.0",

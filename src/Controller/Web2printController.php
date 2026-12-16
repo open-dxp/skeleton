@@ -27,21 +27,13 @@ class Web2printController extends FrontendController
 {
     public function defaultAction(Request $request): Response
     {
-        $paramsBag = [
-            'document' => $this->document,
-        ];
+        $template = $this->document->getProperty('hide-layout') === true
+            ? 'web2print/default_no_layout.html.twig'
+            : 'web2print/default.html.twig';
 
-        foreach ($request->attributes as $key => $value) {
-            $paramsBag[$key] = $value;
-        }
-
-        $paramsBag = array_merge($request->request->all(), $request->query->all(), $paramsBag);
-
-        if ((bool) $this->document->getProperty('hide-layout')) {
-            return $this->render('web2print/default_no_layout.html.twig', $paramsBag);
-        } else {
-            return $this->render('web2print/default.html.twig', $paramsBag);
-        }
+        return $this->render($template, [
+            'printermarks' => $request->attributes->getBoolean('printermarks'),
+        ]);
     }
 
     /**
@@ -49,28 +41,19 @@ class Web2printController extends FrontendController
      */
     public function containerAction(Request $request): Response
     {
-        $paramsBag = [
-            'document' => $this->document,
-        ];
-
-        foreach ($request->attributes as $key => $value) {
-            $paramsBag[$key] = $value;
-        }
-
-        $allChildren = [];
-
+        $children = [];
         foreach ($this->document->getAllChildren() as $child) {
             if ($child instanceof Hardlink) {
                 $child = Hardlink\Service::wrap($child);
             }
 
             $child->setProperty('hide-layout', 'bool', true, false, true);
-
-            $allChildren[] = $child;
+            $children[] = $child;
         }
 
-        $paramsBag['allChildren'] = $allChildren;
-
-        return $this->render('web2print/container.html.twig', $paramsBag);
+        return $this->render('web2print/container.html.twig', [
+            'printermarks' => $request->attributes->getBoolean('printermarks'),
+            'allChildren'  => $children,
+        ]);
     }
 }

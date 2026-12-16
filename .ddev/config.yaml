@@ -1,7 +1,7 @@
 type: php
 name: 'opendxp-skeleton'
 docroot: public
-php_version: "8.3"
+php_version: "8.5"
 webserver_type: nginx-fpm
 database:
     type: mariadb
@@ -31,7 +31,7 @@ web_environment:
 # The same workers as the supervisord service in docker-compose.yaml.
 web_extra_daemons:
     -   name: messenger-consume
-        command: php bin/console messenger:consume opendxp_core opendxp_maintenance opendxp_scheduled_tasks opendxp_image_optimize --memory-limit=250M --time-limit=3600
+        command: php bin/console messenger:consume opendxp_core opendxp_maintenance opendxp_scheduled_tasks opendxp_search_backend_message opendxp_image_optimize --memory-limit=250M --time-limit=3600
         directory: /var/www/html
     -   name: consume-asset-update
         command: php bin/console messenger:consume opendxp_asset_update --memory-limit=250M --time-limit=3600
