@@ -18,6 +18,9 @@ on:
             - 'doc/**'
             - 'docs/**'
 
+permissions:
+    contents: read
+
 jobs:
     test-opendxp-skeleton:
         runs-on: ubuntu-latest
